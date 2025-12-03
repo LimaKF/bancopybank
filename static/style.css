@@ -1,0 +1,60 @@
+/* Reset Básico */
+* { margin: 0; padding: 0; box-sizing: border_box; font-family: 'Segoe UI', sans-serif; }
+
+body { display: flex; height: 100vh; background-color: #f0f2f5; }
+
+/* Login Styles */
+.bg-login { justify-content: center; align-items: center; background: linear-gradient(135deg, #820ad1, #4c067d); }
+.login-container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); text-align: center; width: 300px; }
+.login-container h2 { color: #820ad1; margin-bottom: 10px; }
+.login-container input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+.login-container button { width: 100%; padding: 10px; background: #820ad1; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.login-container button:hover { background: #6808a6; }
+.error-msg { color: red; font-size: 0.9rem; margin-bottom: 10px; }
+
+/* Dashboard Styles */
+.sidebar { width: 250px; background: white; padding: 20px; display: flex; flex-direction: column; }
+.sidebar h3 { color: #820ad1; margin-bottom: 40px; font-size: 1.5rem; }
+.sidebar ul { list-style: none; }
+.sidebar li { padding: 15px 10px; color: #555; cursor: pointer; border-radius: 8px; margin-bottom: 5px; transition: 0.3s; }
+.sidebar li:hover, .sidebar li.active { background-color: #f0f2f5; color: #820ad1; font-weight: bold; }
+
+.content { flex: 1; padding: 40px; overflow-y: auto; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+
+.cards-container { display: flex; gap: 20px; margin-bottom: 30px; }
+.card { background: white; padding: 25px; border-radius: 12px; flex: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; }
+.card h3 { font-size: 0.9rem; color: #777; margin-bottom: 10px; }
+.card h1 { font-size: 2rem; color: #333; }
+.text-red { color: #e74c3c !important; }
+
+#btn-eye { position: absolute; top: 20px; right: 20px; border: none; background: none; cursor: pointer; font-size: 1.2rem; color: #820ad1; }
+
+.extrato { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.extrato table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.extrato th { text-align: left; padding-bottom: 15px; color: #777; border-bottom: 1px solid #eee; }
+.extrato td { padding: 15px 0; border-bottom: 1px solid #eee; }
+.positive { color: #27ae60; font-weight: bold; }
+.negative { color: #333; }
+
+/* Estilos Gerais de Links na Sidebar */
+.sidebar a { text-decoration: none; color: inherit; display: block; width: 100%; height: 100%; }
+
+/* Área Pix */
+.pix-container { display: flex; gap: 20px; }
+.input-padrao { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+.btn-acao { background: #820ad1; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-size: 1rem; }
+.btn-acao:hover { background: #6808a6; }
+.lista-chaves li { list-style: none; padding: 15px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; }
+.btn-outline { border: 1px solid #820ad1; color: #820ad1; background: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; margin-top: 10px;}
+
+/* Área Cartões */
+.cartao-destaque { display: flex; gap: 30px; align-items: center; }
+.cartao-fisico { width: 320px; height: 200px; background: linear-gradient(45deg, #820ad1, #2d0549); border-radius: 15px; color: white; padding: 25px; position: relative; box-shadow: 0 10px 20px rgba(130, 10, 209, 0.3); }
+.chip { width: 40px; height: 30px; background: #e0e0e0; border-radius: 5px; margin-bottom: 20px; }
+.logo-cartao { position: absolute; top: 25px; right: 25px; font-weight: bold; font-size: 1.2rem; }
+.info-cartao { position: absolute; bottom: 25px; left: 25px; display: flex; flex-direction: column; gap: 5px; }
+
+.info-fatura { flex: 1; }
+.barra-limite { width: 100%; height: 10px; background: #eee; border-radius: 5px; margin: 15px 0; overflow: hidden; }
+.progresso { height: 100%; background: #e74c3c; }

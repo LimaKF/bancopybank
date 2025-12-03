@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Área Pix - PyBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h3>PyBank <i class="fa-solid fa-wallet"></i></h3>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house"></i> Início</a></li>
+            <li class="active"><a href="{{ url_for('pix') }}"><i class="fa-solid fa-money-bill-transfer"></i> Pix</a></li>
+            <li><a href="{{ url_for('cartoes') }}"><i class="fa-solid fa-credit-card"></i> Cartões</a></li>
+            <li><a href="{{ url_for('login') }}" style="color: inherit;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>Área Pix</h1>
+        </header>
+
+        <section class="pix-container">
+            <div class="card">
+                <h3><i class="fa-brands fa-pix"></i> Transferir</h3>
+                <form onsubmit="event.preventDefault(); alert('Pix enviado com sucesso! (Simulação)');">
+                    <input type="text" placeholder="Chave Pix (CPF, Email ou Celular)" class="input-padrao">
+                    <input type="number" placeholder="Valor R$ 0,00" class="input-padrao">
+                    <button type="submit" class="btn-acao">Enviar Pix</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Minhas Chaves</h3>
+                <ul class="lista-chaves">
+                    <li><i class="fa-solid fa-key"></i> CPF: ***.456.789-**</li>
+                    <li><i class="fa-solid fa-envelope"></i> admin@pybank.com</li>
+                    <li><button class="btn-outline">Nova Chave +</button></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Conta - PyBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h3>PyBank <i class="fa-solid fa-wallet"></i></h3>
+        <ul>
+            <li class="active">
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-house"></i> Início
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('pix') }}">
+                    <i class="fa-solid fa-money-bill-transfer"></i> Pix
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('cartoes') }}">
+                    <i class="fa-solid fa-credit-card"></i> Cartões
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('login') }}" style="color: inherit; text-decoration: none;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sair
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>Olá, {{ dados.nome }}</h1>
+            <span><i class="fa-regular fa-bell"></i></span>
+        </header>
+
+        <section class="cards-container">
+            <div class="card saldo">
+                <h3>Saldo em conta</h3>
+                <h1 id="valor-saldo">R$ {{ dados.saldo }}</h1>
+                <button onclick="toggleSaldo()" id="btn-eye"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            
+            <div class="card fatura">
+                <h3>Fatura Atual</h3>
+                <h1 class="text-red">R$ {{ dados.fatura_cartao }}</h1>
+                <p>Vence em 05/12</p>
+            </div>
+        </section>
+
+        <section class="extrato">
+            <h2>Últimas Transações</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in dados.transacoes %}
+                    <tr>
+                        <td>{{ item.data }}</td>
+                        <td>{{ item.desc }}</td>
+                        <td class="{{ 'positive' if '+' in item.valor else 'negative' }}">
+                            {{ item.valor }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

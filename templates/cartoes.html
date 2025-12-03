@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cartões - PyBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h3>PyBank <i class="fa-solid fa-wallet"></i></h3>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house"></i> Início</a></li>
+            <li><a href="{{ url_for('pix') }}"><i class="fa-solid fa-money-bill-transfer"></i> Pix</a></li>
+            <li class="active"><a href="{{ url_for('cartoes') }}"><i class="fa-solid fa-credit-card"></i> Cartões</a></li>
+            <li><a href="{{ url_for('login') }}" style="color: inherit;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>Meus Cartões</h1>
+        </header>
+
+        <section class="cartao-destaque">
+            <div class="cartao-fisico">
+                <div class="chip"></div>
+                <div class="logo-cartao">PyBank</div>
+                <div class="info-cartao">
+                    <span>Admin User</span>
+                    <span>•••• •••• •••• 9988</span>
+                </div>
+            </div>
+
+            <div class="info-fatura card">
+                <h3>Fatura Atual</h3>
+                <h1 class="text-red">R$ {{ dados.fatura_atual }}</h1>
+                <p>Vence em {{ dados.vencimento }}</p>
+                <div class="barra-limite">
+                    <div class="progresso" style="width: 45%;"></div>
+                </div>
+                <p><small>Limite disponível: R$ {{ dados.limite_disponivel }}</small></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
